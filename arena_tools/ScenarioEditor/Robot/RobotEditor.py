@@ -1,4 +1,4 @@
-from PyQt5 import QtGui, QtCore, QtWidgets
+from python_qt_binding import QtGui, QtCore, QtWidgets
 import os
 import copy
 from arena_tools.ScenarioEditor.ArenaScenario import *
@@ -108,13 +108,13 @@ class RobotAgentEditor(QtWidgets.QWidget):
             # ask user if changes should be saved
             msg_box = QtWidgets.QMessageBox()
             msg_box.setText("Do you want to save changes to this agent?")
-            msg_box.setStandardButtons(QtWidgets.QMessageBox.Save | QtWidgets.QMessageBox.Discard | QtWidgets.QMessageBox.Cancel)
-            msg_box.setDefaultButton(QtWidgets.QMessageBox.Save)
+            msg_box.setStandardButtons(QtWidgets.QMessageBox.StandardButton.Save | QtWidgets.QMessageBox.StandardButton.Discard | QtWidgets.QMessageBox.StandardButton.Cancel)
+            msg_box.setDefaultButton(QtWidgets.QMessageBox.StandardButton.Save)
             ret = msg_box.exec()
-            if ret == QtWidgets.QMessageBox.Save:
+            if ret == QtWidgets.QMessageBox.StandardButton.Save:
                 self.onSaveClicked()
-            elif ret == QtWidgets.QMessageBox.Discard:
+            elif ret == QtWidgets.QMessageBox.StandardButton.Discard:
                 # reset to values already saved
                 self.updateValuesFromRobotAgent()
-            elif ret == QtWidgets.QMessageBox.Cancel:
+            elif ret == QtWidgets.QMessageBox.StandardButton.Cancel:
                 event.ignore()

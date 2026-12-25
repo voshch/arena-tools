@@ -9,8 +9,8 @@ A collection of tools to make working with [Arena-Rosnav](https://github.com/ign
 ## Installation
 Install Python packages (preferably in your virtual environment):
 ```bash
-pip3 install pyqt5 numpy pyyaml lxml scikit-image Pillow scikit-image opencv-python matplotlib
-pip install PyQt5 --upgrade
+pip3 install pyqt6 numpy pyyaml lxml scikit-image Pillow scikit-image opencv-python matplotlib
+pip install PyQt6 --upgrade
 ```
 If you wish to use our 2D map to 3D Gazebo world functionality follow these 2 additional steps:  
 \

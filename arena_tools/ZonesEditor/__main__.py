@@ -1,7 +1,7 @@
 import sys
 import signal
 from .ZonesEditor import ZonesEditor
-from PyQt5 import QtWidgets, QtCore
+from python_qt_binding import QtWidgets, QtCore
 
 
 def main():

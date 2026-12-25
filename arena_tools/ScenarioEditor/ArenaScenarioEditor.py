@@ -1,5 +1,5 @@
 import pathlib
-from PyQt5 import QtGui, QtCore, QtWidgets
+from python_qt_binding import QtGui, QtCore, QtWidgets
 import os
 import time
 import copy
@@ -253,7 +253,7 @@ class PedestrianAgentWidget(QtWidgets.QFrame):
     def updateGraphicsPathItemFromPedestrianAgent(self):
         # update path
         painter_path = QtGui.QPainterPath()
-        painter_path.setFillRule(QtCore.Qt.WindingFill)
+        painter_path.setFillRule(QtCore.Qt.FillRule.WindingFill)
         # visualize
         brush = QtGui.QBrush(QtGui.QColor('#ffff90'), QtCore.Qt.BrushStyle.SolidPattern)
         self.graphicsPathItem.setBrush(brush)
@@ -570,9 +570,9 @@ class ArenaScenarioEditor(QtWidgets.QMainWindow):
         if not initialize:
             dialog.combo_box.setCurrentText(self.selected_world)
 
-        result = dialog.exec_()  # Modal dialog, execution pauses here
+        result = dialog.exec()  # Modal dialog, execution pauses here
 
-        if result == QtWidgets.QDialog.Accepted:
+        if result == QtWidgets.QDialog.DialogCode.Accepted:
             selected_world = dialog.get_selected_option()
             self.statusBar().showMessage(f"Selected world: {selected_world}")
 
@@ -582,7 +582,7 @@ class ArenaScenarioEditor(QtWidgets.QMainWindow):
                 self.setMap(str(path))
 
             self.show_select_scenario_dialog()
-        elif result == QtWidgets.QDialog.Rejected:
+        elif result == QtWidgets.QDialog.DialogCode.Rejected:
             self.statusBar().showMessage("Canceled selecting world")
         else:
             print("Dialog was closed unexpectedly.")
@@ -592,7 +592,7 @@ class ArenaScenarioEditor(QtWidgets.QMainWindow):
         self.resize(1300, 700)
         self.move(100, 100)
         icon = QtGui.QIcon()
-        icon.addPixmap(QtGui.QPixmap('src/arena/tools/arena_tools/icon.png'), QtGui.QIcon.Selected, QtGui.QIcon.On)
+        icon.addPixmap(QtGui.QPixmap('src/arena/tools/arena_tools/icon.png'), QtGui.QIcon.Mode.Selected, QtGui.QIcon.State.On)
         self.setWindowIcon(icon)
 
         # set central widget
@@ -852,9 +852,9 @@ class ArenaScenarioEditor(QtWidgets.QMainWindow):
         else:
             dialog.combo_box.setCurrentText(self.selected_scenario)
 
-        result = dialog.exec_()  # Modal dialog, execution pauses here
+        result = dialog.exec()  # Modal dialog, execution pauses here
 
-        if result == QtWidgets.QDialog.Accepted:
+        if result == QtWidgets.QDialog.DialogCode.Accepted:
             selected_scenario = dialog.get_selected_option()
             self.statusBar().showMessage(f"Selected scenario: {selected_scenario}")
 
@@ -863,7 +863,7 @@ class ArenaScenarioEditor(QtWidgets.QMainWindow):
             path = pathlib.Path(arena_simulation_setup.tree.World.WorldIdentifier(self.selected_world).resolve_sync().scenario.base_dir()) / os.path.join(self.selected_scenario)
             if path.is_file():
                 self.loadArenaScenario(str(path))
-        elif result == QtWidgets.QDialog.Rejected:
+        elif result == QtWidgets.QDialog.DialogCode.Rejected:
             self.statusBar().showMessage("Canceled selecting scenario")
         elif initialize:
             if new_scenario_clicked:
@@ -883,9 +883,9 @@ class ArenaScenarioEditor(QtWidgets.QMainWindow):
             label="Please type a name for your new scenario:",
             placeholder_text="new_scenario.json"
         )
-        result = dialog.exec_()  # Modal dialog, execution pauses here
+        result = dialog.exec()  # Modal dialog, execution pauses here
 
-        if result == QtWidgets.QDialog.Accepted:
+        if result == QtWidgets.QDialog.DialogCode.Accepted:
             scenario_name = dialog.get_typed_text()
 
             if scenario_name != "":
@@ -898,13 +898,13 @@ class ArenaScenarioEditor(QtWidgets.QMainWindow):
                 if path.is_file():  # File already exist
                     msg_box = QtWidgets.QMessageBox()
                     msg_box.setText(f"The file {scenario_name} already exist, do you want to override it?")
-                    msg_box.setStandardButtons(QtWidgets.QMessageBox.Save | QtWidgets.QMessageBox.Cancel)
-                    msg_box.setDefaultButton(QtWidgets.QMessageBox.Save)
+                    msg_box.setStandardButtons(QtWidgets.QMessageBox.StandardButton.Save | QtWidgets.QMessageBox.StandardButton.Cancel)
+                    msg_box.setDefaultButton(QtWidgets.QMessageBox.StandardButton.Save)
                     ret = msg_box.exec()
-                    if ret == QtWidgets.QMessageBox.Save:
+                    if ret == QtWidgets.QMessageBox.StandardButton.Save:
                         self.statusBar().showMessage(f"Saved at: {str(path)}")
                         return self.save(str(path))
-                    elif ret == QtWidgets.QMessageBox.Cancel:
+                    elif ret == QtWidgets.QMessageBox.StandardButton.Cancel:
                         self.statusBar().showMessage("Canceled save!")
 
         else:

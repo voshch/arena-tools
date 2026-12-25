@@ -1,4 +1,4 @@
-from PyQt5 import QtGui, QtCore, QtWidgets
+from python_qt_binding import QtGui, QtCore, QtWidgets
 import numpy as np
 from arena_tools.utils.HelperFunctions import *
 from typing import Optional
@@ -507,7 +507,7 @@ class ArenaQGraphicsPolygonItem(QtWidgets.QGraphicsPolygonItem):
         """
         handle = self.handleAt(move_event.pos())
         if handle != -1:
-            self.setCursor(QtCore.Qt.SizeFDiagCursor)
+            self.setCursor(QtCore.Qt.CursorShape.SizeFDiagCursor)
         else:
             self.setCursor(QtCore.Qt.CursorShape.SizeAllCursor)
 
@@ -621,8 +621,8 @@ class Line(QtWidgets.QFrame):
     def __init__(self, **kwargs):
         super().__init__(**kwargs)
         self.setMinimumWidth(300)
-        self.setFrameShape(QtWidgets.QFrame.HLine)
-        self.setFrameShadow(QtWidgets.QFrame.Sunken)
+        self.setFrameShape(QtWidgets.QFrame.Shape.HLine)
+        self.setFrameShadow(QtWidgets.QFrame.Shadow.Sunken)
 
 
 class ArenaProbabilitySliderWidget(QtWidgets.QWidget):
@@ -840,7 +840,7 @@ class ArenaQGraphicsView(QtWidgets.QGraphicsView):
         zoomOutFactor = 1 / zoomInFactor
 
         # Save the scene pos
-        oldPos = self.mapToScene(event.pos())
+        oldPos = self.mapToScene(event.position().toPoint())
 
         # Zoom
         if event.angleDelta().y() > 0:
@@ -851,7 +851,7 @@ class ArenaQGraphicsView(QtWidgets.QGraphicsView):
         self.zoomFactor *= 1 / zoomFactor_
 
         # Get the new position
-        newPos = self.mapToScene(event.pos())
+        newPos = self.mapToScene(event.position().toPoint())
 
         # Move scene to old position
         delta = newPos - oldPos
@@ -870,7 +870,7 @@ class ComboBoxDialog(QtWidgets.QDialog):
         self.setWindowTitle(window_title)
 
         # REMOVE close button AND minimize/maximize buttons
-        self.setWindowFlags(QtCore.Qt.Dialog | QtCore.Qt.CustomizeWindowHint | QtCore.Qt.WindowTitleHint)
+        self.setWindowFlags(QtCore.Qt.WindowType.Dialog | QtCore.Qt.WindowType.CustomizeWindowHint | QtCore.Qt.WindowType.WindowTitleHint)
 
         layout = QtWidgets.QVBoxLayout(self)
 
@@ -904,7 +904,7 @@ class ComboBoxDialog(QtWidgets.QDialog):
 
     def keyPressEvent(self, event):
         # Ignore ESC key
-        if event.key() == QtCore.Qt.Key_Escape:
+        if event.key() == QtCore.Qt.Key.Key_Escape:
             event.ignore()  
         else:
             super().keyPressEvent(event)

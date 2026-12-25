@@ -1,5 +1,5 @@
 import pathlib
-from PyQt5 import QtGui, QtCore, QtWidgets
+from python_qt_binding import QtGui, QtCore, QtWidgets
 import os
 import time
 import yaml
@@ -378,9 +378,9 @@ class ZonesEditor(QtWidgets.QMainWindow):
             window_title="Choose world",
             label="Please select a world:"
         )
-        result = dialog.exec_()  # Modal dialog, execution pauses here
+        result = dialog.exec()  # Modal dialog, execution pauses here
 
-        if result == QtWidgets.QDialog.Accepted:
+        if result == QtWidgets.QDialog.DialogCode.Accepted:
             selected_world = dialog.get_selected_option()
             print(f"User selected: {selected_world}")
             self.statusBar().showMessage(f"Selected: {selected_world}")
@@ -398,7 +398,7 @@ class ZonesEditor(QtWidgets.QMainWindow):
         self.resize(1300, 700)
         self.move(100, 100)
         icon = QtGui.QIcon()
-        icon.addPixmap(QtGui.QPixmap('icon.png'), QtGui.QIcon.Selected, QtGui.QIcon.On)
+        icon.addPixmap(QtGui.QPixmap('icon.png'), QtGui.QIcon.Mode.Selected, QtGui.QIcon.State.On)
         self.setWindowIcon(icon)
 
         # set central widget
@@ -507,7 +507,7 @@ class ZonesEditor(QtWidgets.QMainWindow):
         self.updateWindowTitle()
 
     def onOpenClicked(self):
-        path = QtWidgets.QFileDialog.getExistingDirectory(parent=self, options=QtWidgets.QFileDialog.ShowDirsOnly)
+        path = QtWidgets.QFileDialog.getExistingDirectory(parent=self, options=QtWidgets.QFileDialog.Option.ShowDirsOnly)
         if path != "":
             if os.path.exists(path + "/map/map.yaml"):
                 self.setMap(path + "/map/map.yaml")
@@ -522,7 +522,7 @@ class ZonesEditor(QtWidgets.QMainWindow):
                 self.statusBar().showMessage(msg, 10 * 1000)
 
     def onExportClicked(self):
-        image = QtGui.QImage(self.gview.viewport().rect().size(), QtGui.QImage.Format_ARGB32_Premultiplied)
+        image = QtGui.QImage(self.gview.viewport().rect().size(), QtGui.QImage.Format.Format_ARGB32_Premultiplied)
         painter = QtGui.QPainter(image)
         self.gview.render(painter, QtCore.QRectF(self.gview.viewport().rect()), QtCore.QRect(0, 0, 0, 0))
         painter.end()

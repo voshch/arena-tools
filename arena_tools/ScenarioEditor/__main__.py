@@ -1,6 +1,6 @@
 import sys
 import signal
-from PyQt5 import QtWidgets, QtCore
+from python_qt_binding import QtWidgets, QtCore
 
 from .ArenaScenarioEditor import ArenaScenarioEditor
 

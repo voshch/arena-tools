@@ -1,4 +1,4 @@
-from PyQt5 import QtGui, QtCore, QtWidgets
+from python_qt_binding import QtGui, QtCore, QtWidgets
 import os
 import copy
 from arena_tools.ZonesEditor.Zone import *
@@ -129,7 +129,7 @@ class ZonePropertyEditor(QtWidgets.QWidget):
         self.toolmenu.triggered.connect(self.updateToolText)
         self.toolmenu.setFixedWidth(325)
         self.toolbutton.setMenu(self.toolmenu)
-        self.toolbutton.setPopupMode(QtWidgets.QToolButton.InstantPopup)
+        self.toolbutton.setPopupMode(QtWidgets.QToolButton.ToolButtonPopupMode.InstantPopup)
 
         self.scrollAreaFrame.layout().addWidget(self.toolbutton, 1, 1)
 
@@ -207,14 +207,14 @@ class ZonePropertyEditor(QtWidgets.QWidget):
         # ask user if changes should be saved
         msg_box = QtWidgets.QMessageBox()
         msg_box.setText("Do you want to save changes to this zone?")
-        msg_box.setStandardButtons(QtWidgets.QMessageBox.Save | QtWidgets.QMessageBox.Discard | QtWidgets.QMessageBox.Cancel)
-        msg_box.setDefaultButton(QtWidgets.QMessageBox.Save)
+        msg_box.setStandardButtons(QtWidgets.QMessageBox.StandardButton.Save | QtWidgets.QMessageBox.StandardButton.Discard | QtWidgets.QMessageBox.StandardButton.Cancel)
+        msg_box.setDefaultButton(QtWidgets.QMessageBox.StandardButton.Save)
         ret = msg_box.exec()
-        if ret == QtWidgets.QMessageBox.Save:
+        if ret == QtWidgets.QMessageBox.StandardButton.Save:
             self.onSaveClicked()
-        elif ret == QtWidgets.QMessageBox.Discard:
+        elif ret == QtWidgets.QMessageBox.StandardButton.Discard:
             self.updateValuesFromZone()
-        elif ret == QtWidgets.QMessageBox.Cancel:
+        elif ret == QtWidgets.QMessageBox.StandardButton.Cancel:
             event.ignore()
 
 
@@ -315,13 +315,13 @@ class CategoriesEditor(QtWidgets.QWidget):
         # ask user if changes should be saved
         msg_box = QtWidgets.QMessageBox()
         msg_box.setText("Do you want to save changes?")
-        msg_box.setStandardButtons(QtWidgets.QMessageBox.Save | QtWidgets.QMessageBox.Discard | QtWidgets.QMessageBox.Cancel)
-        msg_box.setDefaultButton(QtWidgets.QMessageBox.Save)
+        msg_box.setStandardButtons(QtWidgets.QMessageBox.StandardButton.Save | QtWidgets.QMessageBox.StandardButton.Discard | QtWidgets.QMessageBox.StandardButton.Cancel)
+        msg_box.setDefaultButton(QtWidgets.QMessageBox.StandardButton.Save)
         ret = msg_box.exec()
-        if ret == QtWidgets.QMessageBox.Save:
+        if ret == QtWidgets.QMessageBox.StandardButton.Save:
             self.onSaveClicked()
-        elif ret == QtWidgets.QMessageBox.Discard:
+        elif ret == QtWidgets.QMessageBox.StandardButton.Discard:
             self.updateValuesFromZone()
-        elif ret == QtWidgets.QMessageBox.Cancel:
+        elif ret == QtWidgets.QMessageBox.StandardButton.Cancel:
             event.ignore()
     ...

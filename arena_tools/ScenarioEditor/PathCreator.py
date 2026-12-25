@@ -1,4 +1,4 @@
-from PyQt5 import QtGui, QtCore, QtWidgets
+from python_qt_binding import QtGui, QtCore, QtWidgets
 import json
 import pathlib
 from arena_tools.utils.HelperFunctions import *
@@ -118,7 +118,7 @@ class PathCreator(QtWidgets.QMainWindow):
         self.resize(1100, 600)
         self.move(100, 100)
         icon = QtGui.QIcon()
-        icon.addPixmap(QtGui.QPixmap("icon.png"), QtGui.QIcon.Selected, QtGui.QIcon.On)
+        icon.addPixmap(QtGui.QPixmap("icon.png"), QtGui.QIcon.Mode.Selected, QtGui.QIcon.State.On)
         self.setWindowIcon(icon)
         layout_index = 0
 
